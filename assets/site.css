@@ -31,11 +31,6 @@ ul,ol{list-style:none}
 .loader-ring img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.85);animation:fadein .8s .55s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1;transform:none}}@keyframes lr{to{transform:scale(1.06)}}
 
-/* cursor */
-.cursor{position:fixed;left:0;top:0;width:34px;height:34px;border:1px solid rgba(216,204,180,.6);border-radius:50%;pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:difference;display:none}
-.cursor.big{width:70px;height:70px;background:rgba(216,204,180,.15)}
-@media(hover:hover) and (pointer:fine){.cursor{display:block}}
-
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;gap:28px;padding:18px max(4vw,16px);transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
 .nav.scrolled{background:rgba(13,14,17,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:12px;border-color:var(--line)}

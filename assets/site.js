@@ -157,11 +157,6 @@
         b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
         b.addEventListener('mouseleave', () => { mx(0); my(0); });
       });
-      /* Cursor */
-      const cur = d.getElementById('cursor');
-      const cx = gsap.quickTo(cur, 'left', { duration: .35, ease: 'power3' }), cy = gsap.quickTo(cur, 'top', { duration: .35, ease: 'power3' });
-      addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); });
-      d.querySelectorAll('a,button,.tilt').forEach(el => { el.addEventListener('mouseenter', () => cur.classList.add('big')); el.addEventListener('mouseleave', () => cur.classList.remove('big')); });
     }
   } else {
     addEventListener('scroll', () => onScroll(scrollY), { passive: true });

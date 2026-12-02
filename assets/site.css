@@ -3,12 +3,12 @@ VOICE  sério, elegante, contemporâneo: advocacia com proximidade
 IDEA   o monograma W do escritório como selo/lacre que dá profundidade às camadas
 PICTURE retrato do Dr. William em camadas (anéis, cartões de vidro, brilho) com parallax
 COLOUR noite grafite + petróleo profundo, marfim nas seções claras, pérola como acento
-TYPE   Bodoni Moda (mesma família didone da logo) + Manrope
+TYPE   Playfair Display (didone de traço firme, próxima da logo) + Manrope
 */
 :root{
   --night:#0d0e11;--night2:#14161b;--petrol:#18232f;--ivory:#f3efe7;--paper:#faf8f3;
   --ink:#121317;--mute:#5d5f66;--mute-d:#a6a49e;--pearl:#d8ccb4;--line:rgba(243,239,231,.12);--line-d:rgba(18,19,23,.12);
-  --serif:'Bodoni Moda',Didot,'Times New Roman',serif;--sans:'Manrope',system-ui,sans-serif;
+  --serif:'Playfair Display',Didot,'Times New Roman',serif;--sans:'Manrope',system-ui,sans-serif;
   --ease:cubic-bezier(.2,.75,.15,1);--max:1240px;
 }
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
@@ -75,7 +75,7 @@ ul,ol{list-style:none}
 .kicker{font-size:13px;font-weight:600;color:var(--pearl);margin-bottom:20px;display:flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:28px;height:1px;background:currentColor}
 .kicker.kd{color:#7a6a4e}
-.title{font:400 clamp(32px,4.4vw,54px)/1.06 var(--serif);text-wrap:balance;letter-spacing:-.01em}
+.title{font:500 clamp(32px,4.4vw,54px)/1.06 var(--serif);text-wrap:balance;letter-spacing:-.01em}
 .title.big{font-size:clamp(38px,5.6vw,72px)}
 .title em,.hero-title em{font-style:italic;color:var(--pearl)}
 .light .title em{color:#7a6a4e}
@@ -89,7 +89,7 @@ ul,ol{list-style:none}
 .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 120px;mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 70%);opacity:.35}
 .hero-word{position:absolute;left:-2vw;bottom:-4vw;font:italic 400 clamp(120px,22vw,340px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(243,239,231,.07);white-space:nowrap;letter-spacing:-.02em}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5vw;align-items:center}
-.hero-title{font:400 clamp(44px,6.6vw,96px)/1 var(--serif);letter-spacing:-.02em;margin-bottom:28px}
+.hero-title{font:500 clamp(44px,6.6vw,96px)/1 var(--serif);letter-spacing:-.02em;margin-bottom:28px}
 .hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}
 .hero-title .line>span{display:inline-block}
 .hero-lead{font-size:17px;color:rgba(243,239,231,.74);max-width:520px;margin-bottom:36px}
@@ -113,7 +113,7 @@ ul,ol{list-style:none}
 .float-card b{display:block;font-size:14px;font-weight:600}
 .float-card span{font-size:12px;color:var(--mute-d)}
 .fc1{left:-12%;bottom:14%}
-.fc2{right:-8%;top:12%}
+.fc2{right:-10%;bottom:30%}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--pearl);box-shadow:0 0 0 6px rgba(216,204,180,.18);flex:none;animation:pulse 2.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 11px rgba(216,204,180,0)}}
 .scroll-hint{position:absolute;left:50%;bottom:26px;width:24px;height:40px;border:1px solid var(--line);border-radius:14px;z-index:2}
@@ -263,7 +263,7 @@ ul,ol{list-style:none}
 }
 @media(max-width:600px){
   .hero-title{font-size:clamp(42px,12vw,60px)}
-  .fc1{left:-2%;bottom:6%}.fc2{right:-2%;top:4%}
+  .fc1{left:-2%;bottom:5%}.fc2{right:-2%;bottom:26%}
   .float-card{padding:10px 14px}
   .values{grid-template-columns:minmax(0,1fr)}
   .about-media{height:440px}.badge-round{width:118px;height:118px;left:4%}.badge-round text{font-size:10px}

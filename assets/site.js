@@ -131,7 +131,7 @@
       fill.style.height = s.progress * 100 + '%';
       steps.forEach((st, i) => st.classList.toggle('on', s.progress >= i / steps.length + .02));
     } });
-    gsap.from('.step', { x: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '#steps', start: 'top 80%' } });
+    gsap.from('.step', { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '#steps', start: 'top 80%' } });
 
     /* Mouse depth in hero */
     if (fine) {

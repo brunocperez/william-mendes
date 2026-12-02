@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://william-mendes.vercel.app/sitemap.xml

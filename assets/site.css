@@ -23,12 +23,12 @@ ul,ol{list-style:none}
 :focus-visible{outline:2px solid var(--pearl);outline-offset:3px}
 
 /* loader */
-.loader{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+.loader{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .8s}
 .loader.done{opacity:0;visibility:hidden}
-.loader-ring{position:relative;width:120px;height:120px;animation:lr 1.4s .9s var(--ease) forwards}
+.loader-ring{position:relative;width:120px;height:120px;animation:lr 1s .5s var(--ease) forwards}
 .loader-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.loader-ring circle{fill:none;stroke:var(--ivory);stroke-width:3.85;stroke-dasharray:301;stroke-dashoffset:301;animation:draw 1.1s var(--ease) forwards}
-.loader-ring img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.85);animation:fadein .8s .55s var(--ease) forwards}
+.loader-ring circle{fill:none;stroke:var(--ivory);stroke-width:3.85;stroke-dasharray:301;stroke-dashoffset:301;animation:draw .7s var(--ease) forwards}
+.loader-ring img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.85);animation:fadein .5s .3s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1;transform:none}}@keyframes lr{to{transform:scale(1.06)}}
 
 /* nav */

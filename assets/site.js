@@ -76,8 +76,8 @@
   /* Loader */
   const loader = d.getElementById('loader');
   const finishLoad = () => { loader.classList.add('done'); intro(); };
-  if (reduce) { loader.classList.add('done'); } else if (d.readyState === 'complete') setTimeout(finishLoad, 900); else addEventListener('load', () => setTimeout(finishLoad, 900));
-  setTimeout(() => { if (!loader.classList.contains('done')) finishLoad(); }, 3500);
+  if (reduce) { loader.classList.add('done'); } else setTimeout(finishLoad, 750);
+  
 
   let introDone = false;
   function intro() {

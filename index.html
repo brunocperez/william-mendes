@@ -22,11 +22,300 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://william-mendes.vercel.app/">
-<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="icon" type="image/png" href="assets/logo-mark-sm.png">
+<link rel="preload" as="image" href="assets/william.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"></noscript>
+<style>/*
+VOICE  sério, elegante, contemporâneo: advocacia com proximidade
+IDEA   o monograma W do escritório como selo/lacre que dá profundidade às camadas
+PICTURE retrato do Dr. William em camadas (anéis, cartões de vidro, brilho) com parallax
+COLOUR noite grafite + petróleo profundo, marfim nas seções claras, pérola como acento
+TYPE   Playfair Display (didone de traço firme, próxima da logo) + Manrope
+*/
+:root{
+  --night:#0d0e11;--night2:#14161b;--petrol:#18232f;--ivory:#f3efe7;--paper:#faf8f3;
+  --ink:#121317;--mute:#5d5f66;--mute-d:#a6a49e;--pearl:#d8ccb4;--line:rgba(243,239,231,.12);--line-d:rgba(18,19,23,.12);
+  --serif:'Playfair Display',Didot,'Times New Roman',serif;--sans:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.75,.15,1);--max:1240px;
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--night);color:var(--ivory);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+.wrap{max-width:var(--max);margin:0 auto}
+.nowrap{white-space:nowrap}
+:focus-visible{outline:2px solid var(--pearl);outline-offset:3px}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-ring{position:relative;width:120px;height:120px;animation:lr 1s .5s var(--ease) forwards}
+.loader-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.loader-ring circle{fill:none;stroke:var(--ivory);stroke-width:3.85;stroke-dasharray:301;stroke-dashoffset:301;animation:draw .7s var(--ease) forwards}
+.loader-ring img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.85);animation:fadein .5s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1;transform:none}}@keyframes lr{to{transform:scale(1.06)}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;gap:28px;padding:18px max(4vw,16px);transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(13,14,17,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:12px;border-color:var(--line)}
+.nav.hide{transform:translateY(-100%)}.nav{transition:transform .5s var(--ease),background .4s,padding .4s}
+.nav-logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+.nav-logo b{display:block;font:500 17px/1.1 var(--serif);letter-spacing:.04em}
+.nav-logo small{display:block;font-size:11px;color:var(--mute-d);letter-spacing:.02em}
+.nav-links{display:flex;gap:28px;font-size:14px}
+.nav-links a{position:relative;color:rgba(243,239,231,.78);transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--pearl);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover{color:var(--ivory)}.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ivory);transition:transform .35s var(--ease)}
+.burger span:first-child{top:18px}.burger span:last-child{top:25px}
+.burger[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:90;background:var(--night);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 8vw}
+.mnav[hidden]{display:none}
+.mnav a{font:400 clamp(30px,8vw,44px)/1.1 var(--serif)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 26px;border-radius:999px;font:600 14px/1 var(--sans);letter-spacing:.01em;cursor:pointer;border:1px solid transparent;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.btn-fill{background:var(--ivory);color:var(--ink)}
+.btn-fill:hover{background:var(--pearl)}
+.btn-ghost{color:var(--ivory);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--pearl)}
+.btn-line{min-height:42px;padding:0 20px;border-color:rgba(243,239,231,.28);font-size:13px}
+.btn-line:hover{background:var(--ivory);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:var(--petrol)}
+.btn.full{width:100%}
+.arr{display:inline-block;width:14px;height:1px;background:currentColor;position:relative;transition:width .35s var(--ease)}
+.arr::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr,.area-link:hover .arr{width:22px}
+
+/* type */
+.kicker{font-size:13px;font-weight:600;color:var(--pearl);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.kicker.kd{color:#7a6a4e}
+.title{font:500 clamp(32px,4.4vw,54px)/1.06 var(--serif);text-wrap:balance;letter-spacing:-.01em}
+.title.big{font-size:clamp(38px,5.6vw,72px)}
+.title em,.hero-title em{font-style:italic;color:var(--pearl)}
+.light .title em{color:#7a6a4e}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px max(4vw,16px) 90px;overflow:hidden;background:radial-gradient(120% 80% at 80% 30%,var(--petrol) 0%,var(--night) 60%)}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.g1{width:46vw;height:46vw;right:-8vw;top:-10vw;background:radial-gradient(circle,#2b3d52,transparent 65%)}
+.g2{width:30vw;height:30vw;left:-6vw;bottom:-10vw;background:radial-gradient(circle,#3a3326,transparent 65%);opacity:.4}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 120px;mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 70%);opacity:.35}
+.hero-word{position:absolute;left:-2vw;bottom:-4vw;font:italic 400 clamp(120px,22vw,340px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(243,239,231,.07);white-space:nowrap;letter-spacing:-.02em}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5vw;align-items:center}
+.hero-title{font:500 clamp(44px,6.6vw,96px)/1 var(--serif);letter-spacing:-.02em;margin-bottom:28px}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em}
+.hero-title .line>span{display:inline-block}
+.hero-lead{font-size:17px;color:rgba(243,239,231,.74);max-width:520px;margin-bottom:36px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);padding-top:22px}
+.hero-facts li{flex:1 1 140px;padding-right:18px}
+.hero-facts b{display:block;font:500 22px/1.2 var(--serif);color:var(--ivory)}
+.hero-facts span{font-size:13px;color:var(--mute-d)}
+.hero-visual{position:relative;aspect-ratio:4/5;max-width:500px;justify-self:end;width:100%}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(216,204,180,.25)}
+.r1{inset:-8% -14% auto auto;width:78%;aspect-ratio:1;animation:spin 40s linear infinite;border-style:dashed}
+.r2{left:-16%;bottom:-6%;width:56%;aspect-ratio:1;border-color:rgba(216,204,180,.16)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait{position:absolute;inset:0;border-radius:240px 240px 18px 18px;overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.8),0 0 0 1px rgba(243,239,231,.08)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,14,17,.65))}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-120%);animation:shine 6s 2.4s ease-in-out infinite;z-index:2}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.float-card,.glass{background:rgba(20,22,27,.55);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(243,239,231,.14);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.float-card{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;z-index:3}
+.float-card b{display:block;font-size:14px;font-weight:600}
+.float-card span{font-size:12px;color:var(--mute-d)}
+.fc1{left:-12%;bottom:14%}
+.fc2{right:-10%;bottom:30%}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pearl);box-shadow:0 0 0 6px rgba(216,204,180,.18);flex:none;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(216,204,180,0)}}
+.scroll-hint{position:absolute;left:50%;bottom:26px;width:24px;height:40px;border:1px solid var(--line);border-radius:14px;z-index:2}
+.scroll-hint span{position:absolute;left:50%;top:8px;width:2px;height:8px;margin-left:-1px;background:var(--pearl);border-radius:2px;animation:sh 1.8s infinite}
+@keyframes sh{70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--night2);padding:22px 0}
+.marquee-track{display:flex;align-items:center;gap:36px;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font:italic 400 clamp(22px,2.6vw,34px)/1 var(--serif);white-space:nowrap;color:rgba(243,239,231,.85)}
+.marquee i{width:8px;height:8px;border:1px solid var(--pearl);transform:rotate(45deg);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* bands */
+.band{position:relative;padding:clamp(80px,11vw,150px) max(5vw,16px)}
+.light{background:var(--ivory);color:var(--ink)}
+.dark{background:var(--night)}
+.sec-head{max-width:760px;margin-bottom:64px}
+.sec-sub{color:var(--mute-d);margin-top:20px;max-width:560px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:center}
+.about-media{position:relative;height:clamp(460px,52vw,640px)}
+.frame{position:absolute;overflow:hidden;border-radius:16px;box-shadow:0 40px 80px -30px rgba(18,19,23,.45)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.f-a{left:0;top:0;width:72%;height:70%}
+.f-b{right:0;bottom:0;width:52%;height:58%;border:8px solid var(--ivory)}
+.badge-round{position:absolute;left:10%;bottom:4%;width:150px;height:150px;background:var(--ink);border-radius:50%;display:grid;place-items:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.badge-round svg{position:absolute;inset:0;animation:spin 22s linear infinite}
+.badge-round text{font:600 11.5px var(--sans);letter-spacing:.22em;fill:var(--pearl)}
+.badge-round img{width:54px}
+.about-copy p{color:var(--mute);margin-top:18px;max-width:560px}
+.about-copy .title{margin-bottom:8px}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.values article{padding:20px 18px;border:1px solid var(--line-d);border-radius:14px;background:var(--paper);transition:transform .4s var(--ease),box-shadow .4s}
+.values article:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(18,19,23,.35)}
+.values h3{font:500 21px/1.2 var(--serif);margin-bottom:6px}
+.values p{font-size:14px;margin:0!important}
+.mission{margin-top:36px;padding-left:22px;border-left:1px solid #b9ab8f;font:italic 400 clamp(19px,1.8vw,23px)/1.45 var(--serif);color:var(--ink)}
+.mission cite{display:block;margin-top:10px;font:500 13px var(--sans);font-style:normal;color:var(--mute)}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1200px}
+.area{position:relative;display:flex;flex-direction:column;padding:34px 30px;border-radius:22px;background:linear-gradient(160deg,var(--night2),#0f1115);border:1px solid var(--line);transform-style:preserve-3d;transition:border-color .4s,box-shadow .4s;overflow:hidden}
+.area::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(216,204,180,.12),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.area:hover::before{opacity:1}
+.area:hover{border-color:rgba(216,204,180,.35);box-shadow:0 50px 90px -40px rgba(0,0,0,.9)}
+.area.featured{background:linear-gradient(160deg,#1d2a38,#121821)}
+.area-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;transform:translateZ(40px)}
+.area-ico{width:58px;height:58px;border-radius:50%;border:1px solid rgba(216,204,180,.35);display:grid;place-items:center}
+.area-ico svg{width:28px;fill:none;stroke:var(--pearl);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.area-for{font-size:12px;font-weight:600;color:var(--pearl);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.area h3{font:400 clamp(26px,2.4vw,32px)/1.1 var(--serif);margin-bottom:12px;transform:translateZ(30px)}
+.area>p{color:var(--mute-d);font-size:15px;margin-bottom:22px}
+.area ul{border-top:1px solid var(--line);margin-bottom:28px}
+.area li{padding:11px 0 11px 22px;border-bottom:1px solid var(--line);font-size:15px;position:relative;color:rgba(243,239,231,.88)}
+.area li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:1px;background:var(--pearl)}
+.area-link{margin-top:auto;display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:14px;color:var(--pearl);min-height:44px}
+
+/* how */
+.how-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:7vw;align-items:start}
+.how-head{position:sticky;top:120px}
+.how-head p{color:var(--mute);margin:22px 0 30px;max-width:440px}
+.steps{position:relative;display:grid;gap:18px;padding-left:64px}
+.steps-line{position:absolute;left:23px;top:24px;bottom:24px;width:1px;background:var(--line-d)}
+.steps-line span{position:absolute;inset:0 0 auto;height:0;background:var(--ink)}
+.step{position:relative;display:flex;gap:22px;padding:28px 28px;background:var(--paper);border:1px solid var(--line-d);border-radius:18px;transition:box-shadow .4s,transform .4s var(--ease)}
+.step:hover{transform:translateX(6px);box-shadow:0 30px 50px -30px rgba(18,19,23,.35)}
+.step .n{position:absolute;left:-64px;top:24px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);border:1px solid var(--line-d);font:500 20px var(--serif);transition:background .4s,color .4s}
+.step.on .n{background:var(--ink);color:var(--ivory)}
+.step h3{font:500 23px/1.2 var(--serif);margin-bottom:6px}
+.step p{color:var(--mute);font-size:15px}
+
+/* recog */
+.recog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.recog-card{border-radius:22px;overflow:hidden;background:var(--night2);border:1px solid var(--line);display:flex;flex-direction:column}
+.recog-card.big{grid-row:span 2}
+.recog-card figure{overflow:hidden;aspect-ratio:16/10}
+.recog-card.big figure{aspect-ratio:auto;flex:1;min-height:320px}
+.recog-card figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.recog-card:hover figure img{transform:scale(1.05)}
+.recog-txt{padding:26px 28px 30px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--pearl);margin-bottom:10px}
+.recog-card h3{font:400 clamp(22px,2vw,27px)/1.2 var(--serif);margin-bottom:8px}
+.recog-card p{color:var(--mute-d);font-size:15px}
+.recog-card.alert{padding:30px 28px;background:linear-gradient(160deg,#241d16,#16130f);border-color:rgba(216,204,180,.25)}
+.recog-card.alert svg{width:40px;fill:none;stroke:var(--pearl);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.recog-card.alert b{color:var(--ivory)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7vw}
+.faq-item{border-bottom:1px solid var(--line-d)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;background:none;border:0;cursor:pointer;text-align:left;font:500 clamp(18px,1.6vw,21px)/1.35 var(--serif);color:var(--ink);min-height:44px}
+.faq-ic{width:34px;height:34px;flex:none;border:1px solid var(--line-d);border-radius:50%;position:relative;transition:background .3s,transform .4s var(--ease)}
+.faq-ic::before,.faq-ic::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;background:currentColor;transform:translate(-50%,-50%)}
+.faq-ic::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.faq-item.open .faq-ic{background:var(--ink);color:var(--ivory)}
+.faq-item.open .faq-ic::after{transform:translate(-50%,-50%) rotate(0)}
+.faq-a{overflow:hidden;height:0;transition:height .5s var(--ease)}
+.faq-a p{padding:0 50px 26px 0;color:var(--mute)}
+
+/* contact */
+.contact{overflow:hidden;background:radial-gradient(90% 90% at 10% 100%,var(--petrol),var(--night) 65%)}
+.contact-bg{position:absolute;right:-10vw;top:50%;width:min(70vw,820px);transform:translateY(-50%);opacity:.05;pointer-events:none}
+.contact-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:6vw;align-items:center}
+.contact-copy>p{color:rgba(243,239,231,.72);margin:20px 0 36px}
+.cinfo li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cinfo span{font-size:13px;color:var(--mute-d)}
+.cinfo a{overflow-wrap:anywhere;transition:color .3s}.cinfo a:hover{color:var(--pearl)}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.socials a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;transition:border-color .3s,background .3s}
+.socials svg{width:18px;height:18px}
+.socials a:hover{border-color:var(--pearl);background:rgba(216,204,180,.08)}
+.cform{padding:36px 32px;border-radius:24px;display:grid;gap:16px}
+.cform h3{font:400 26px/1.2 var(--serif);margin-bottom:6px}
+.cform label{display:grid;gap:8px;font-size:13px;color:var(--mute-d)}
+.cform input,.cform select,.cform textarea{width:100%;font:16px var(--sans);color:var(--ivory);background:rgba(13,14,17,.5);border:1px solid var(--line);border-radius:12px;padding:13px 14px;transition:border-color .3s}
+.cform select option{color:var(--ink)}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--pearl)}
+.cform .err{border-color:#d98b7a}
+.form-note{font-size:13px;color:var(--mute-d)}
+
+/* footer */
+.foot{background:#08090b;padding:80px max(5vw,16px) 32px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:48px}
+.foot-brand img{width:200px;height:auto;margin-bottom:22px}
+.foot-brand p{color:var(--mute-d);font-size:14px;max-width:300px}
+.foot-soc{display:flex;gap:10px;margin-top:22px}
+.foot-soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ivory);transition:border-color .3s,background .3s,color .3s}
+.foot-soc a:hover{border-color:var(--pearl);background:var(--ivory);color:var(--ink)}
+.foot-soc svg{width:19px;height:19px}
+.foot-col{display:flex;flex-direction:column;gap:12px}
+.foot-col h3{font:500 18px/1.2 var(--serif);margin-bottom:6px}
+.foot-col a{color:var(--mute-d);font-size:14px;transition:color .3s;overflow-wrap:anywhere}
+.foot-col a:hover{color:var(--ivory)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
+.foot-bottom p{color:var(--mute-d);font-size:13px}
+@media(max-width:1020px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
+@media(max-width:600px){.foot-grid{grid-template-columns:minmax(0,1fr);gap:32px}.foot-col{gap:0}.foot-col a{padding:11px 0}.foot-bottom{padding-bottom:70px}}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:80;width:58px;height:58px;border-radius:50%;background:#1f7a4d;color:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);transition:transform .35s var(--ease)}
+.wa-float:hover{transform:scale(1.08)}.wa-float svg{width:28px}
+
+/* reveal fallbacks (JS adds .in) */
+.js .reveal{opacity:0;transform:translateY(30px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal-img{clip-path:inset(0 0 0 0)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.2em;margin-bottom:-.2em}
+.w>span{display:inline-block}
+
+/* responsive */
+@media(max-width:1020px){
+  .nav-links,.nav-cta{display:none}.burger{display:block}
+  .hero-inner,.about-grid,.how-grid,.faq-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:110px}
+  .hero-visual{justify-self:center;max-width:420px;margin-top:20px}
+  .areas{grid-template-columns:minmax(0,1fr)}
+  .how-head{position:static}
+  .recog-grid{grid-template-columns:minmax(0,1fr)}.recog-card.big{grid-row:auto}
+}
+@media(max-width:600px){
+  .hero-title{font-size:clamp(42px,12vw,60px)}
+  .fc1{left:-2%;bottom:5%}.fc2{right:-2%;bottom:26%}
+  .float-card{padding:10px 14px}
+  .values{grid-template-columns:minmax(0,1fr)}
+  .about-media{height:440px}.badge-round{width:118px;height:118px;left:4%}.badge-round text{font-size:10px}
+  .steps{padding-left:0}.steps-line{display:none}.step{flex-direction:column;gap:14px;padding:24px 22px}.step .n{position:static}
+  .cinfo li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .cform{padding:28px 20px}
+  .faq-a p{padding-right:0}
+  .wa-float{right:16px;bottom:16px;width:54px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LegalService","name":"William Mendes Advocacia e Assessoria Jurídica","image":"https://william-mendes.vercel.app/assets/william.webp","url":"https://william-mendes.vercel.app/","telephone":"+55 13 99712-3084","email":"contato@williammendes.com.br","address":{"@type":"PostalAddress","streetAddress":"Rua Júlio Conceição, 195 - Vila Mathias","addressLocality":"Santos","addressRegion":"SP","postalCode":"11015-540","addressCountry":"BR"},"areaServed":"BR","knowsAbout":["Direito Empresarial","Direito Civil","Direito do Consumidor"]}
 </script>
@@ -40,12 +329,12 @@
 </svg>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47.9"/></svg><img src="assets/logo-w.png" alt=""></div>
+  <div class="loader-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47.9"/></svg><img src="assets/logo-w.png" alt="" width="364" height="364"></div>
 </div>
 
 <header class="nav" id="nav">
-  <a href="#inicio" class="nav-logo" aria-label="William Mendes Advocacia, início">
-    <img src="assets/logo-mark.png" alt="" width="38" height="38">
+  <a href="#inicio" class="nav-logo">
+    <img src="assets/logo-mark-sm.png" alt="" width="38" height="38">
     <span><b>William Mendes</b><small>Advocacia e Assessoria Jurídica</small></span>
   </a>
   <nav class="nav-links" aria-label="Principal">
@@ -97,11 +386,11 @@
       <div class="ring r1" data-depth="0.6" aria-hidden="true"></div>
       <div class="ring r2" data-depth="0.35" aria-hidden="true"></div>
       <figure class="portrait" data-depth="0.2">
-        <img src="assets/william.webp" alt="Advogado William Mendes" width="667" height="851">
+        <img src="assets/william.webp" alt="Advogado William Mendes" width="560" height="714" fetchpriority="high">
         <div class="shine" aria-hidden="true"></div>
       </figure>
       <div class="float-card fc1" data-depth="0.9">
-        <img src="assets/logo-mark.png" alt="" width="34" height="34">
+        <img src="assets/logo-mark-sm.png" alt="" width="34" height="34">
         <div><b>Dr. William Mendes</b><span>Advogado · UNISANTOS</span></div>
       </div>
       <div class="float-card fc2" data-depth="1.2">
@@ -124,11 +413,11 @@
 <section class="band light about" id="escritorio">
   <div class="wrap about-grid">
     <div class="about-media">
-      <figure class="frame f-a reveal-img"><img src="assets/recepcao.webp" alt="Recepção do escritório William Mendes em Santos" loading="lazy"></figure>
-      <figure class="frame f-b reveal-img" data-speed="-0.12"><img src="assets/estante.webp" alt="Detalhe do escritório com estátua da Justiça" loading="lazy"></figure>
+      <figure class="frame f-a reveal-img"><img src="assets/recepcao.webp" width="900" height="900" alt="Recepção do escritório William Mendes em Santos" loading="lazy"></figure>
+      <figure class="frame f-b reveal-img" data-speed="-0.12"><img src="assets/estante.webp" width="700" height="700" alt="Detalhe do escritório com estátua da Justiça" loading="lazy"></figure>
       <div class="badge-round" aria-hidden="true">
         <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">ÉTICA · EXCELÊNCIA · COMPROMISSO · </textPath></text></svg>
-        <img src="assets/logo-mark.png" alt="">
+        <img src="assets/logo-mark-sm.png" alt="" width="54" height="54">
       </div>
     </div>
     <div class="about-copy">
@@ -227,11 +516,11 @@
     </div>
     <div class="recog-grid">
       <article class="recog-card big">
-        <figure class="reveal-img"><img src="assets/premio.webp" alt="William Mendes recebendo prêmio da Aceleradora de Escritórios da OAB SP" loading="lazy"></figure>
+        <figure class="reveal-img"><img src="assets/premio.webp" width="1000" height="1000" alt="William Mendes recebendo prêmio da Aceleradora de Escritórios da OAB SP" loading="lazy"></figure>
         <div class="recog-txt"><span class="tag">OAB São Paulo</span><h3>Premiado na Aceleradora de Escritórios de Advocacia</h3><p>Primeiro escritório acelerado de Santos-SP no programa da OAB SP.</p></div>
       </article>
       <article class="recog-card">
-        <figure class="reveal-img"><img src="assets/tv.webp" alt="Entrevista de William Mendes à TV Tribuna no escritório" loading="lazy"></figure>
+        <figure class="reveal-img"><img src="assets/tv.webp" width="800" height="495" alt="Entrevista de William Mendes à TV Tribuna no escritório" loading="lazy"></figure>
         <div class="recog-txt"><span class="tag">TV Tribuna · afiliada Globo</span><h3>Entrevista sobre Direito do Consumidor</h3><p>Orientação ao público da Baixada Santista sobre seus direitos.</p></div>
       </article>
       <article class="recog-card alert">
@@ -256,7 +545,7 @@
 
 <!-- CONTATO -->
 <section class="band dark contact" id="contato">
-  <div class="contact-bg" aria-hidden="true"><img src="assets/logo-mark.png" alt=""></div>
+  <div class="contact-bg" aria-hidden="true"><img src="assets/logo-mark.png" alt="" width="390" height="380" loading="lazy"></div>
   <div class="wrap contact-grid">
     <div class="contact-copy">
       <p class="kicker">Contato</p>
@@ -268,9 +557,9 @@
         <li><span>Endereço</span><a href="https://www.google.com/maps/search/?api=1&query=Rua+J%C3%BAlio+Concei%C3%A7%C3%A3o+195+Santos+SP" target="_blank" rel="noopener">Rua Júlio Conceição, 195, Vila Mathias, Santos-SP</a></li>
       </ul>
       <div class="socials">
-        <a href="https://www.instagram.com/williammendesadv/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg><span>Instagram</span></a>
-        <a href="https://www.facebook.com/williammendesadvocacia" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg><span>Facebook</span></a>
-        <a href="https://www.linkedin.com/in/william-mendes-a74b1916a/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg><span>LinkedIn</span></a>
+        <a href="https://www.instagram.com/williammendesadv/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>Instagram</span></a>
+        <a href="https://www.facebook.com/williammendesadvocacia" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg><span>Facebook</span></a>
+        <a href="https://www.linkedin.com/in/william-mendes-a74b1916a/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg><span>LinkedIn</span></a>
       </div>
     </div>
     <form class="cform glass" id="cform" novalidate>
@@ -325,9 +614,9 @@
   <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 000-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.3 14.3 0 005.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 002.2-1.5 2.7 2.7 0 00.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="assets/site.js"></script>
 </body>
 </html>
